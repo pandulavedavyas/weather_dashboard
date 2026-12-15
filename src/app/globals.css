@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --surface-canvas: #eef4fc;
+  --surface-mobile: #f4f8ff;
+  --surface-card: #ffffff;
+  --border-subtle: #e0ebfb;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  button,
+  input,
+  select,
+  textarea,
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: inherit;
+  }
+}
+
+.recharts-wrapper,
+.recharts-surface,
+.recharts-text,
+.recharts-legend-item-text,
+.recharts-tooltip-wrapper {
+  font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif !important;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.interactive-control {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.interactive-control:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.interactive-control:focus-visible {
+  outline: 2px solid #0284c7;
+  outline-offset: 2px;
+}
+
+@keyframes weatherCloudDriftSlow {
+  0% {
+    transform: translate3d(-12%, 0, 0);
+  }
+  50% {
+    transform: translate3d(10%, 2px, 0);
+  }
+  100% {
+    transform: translate3d(-12%, 0, 0);
+  }
+}
+
+@keyframes weatherCloudDriftMid {
+  0% {
+    transform: translate3d(14%, 0, 0);
+  }
+  50% {
+    transform: translate3d(-10%, -2px, 0);
+  }
+  100% {
+    transform: translate3d(14%, 0, 0);
+  }
+}
+
+@keyframes weatherSunPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.08) rotate(8deg);
+  }
+}
+
+.weather-cloud-slow {
+  animation: weatherCloudDriftSlow 26s ease-in-out infinite;
+}
+
+.weather-cloud-mid {
+  animation: weatherCloudDriftMid 19s ease-in-out infinite;
+}
+
+.weather-sun-glow {
+  animation: weatherSunPulse 9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .weather-cloud-slow,
+  .weather-cloud-mid,
+  .weather-sun-glow {
+    animation: none !important;
+  }
+
+  .interactive-control {
+    transition: none !important;
+  }
+
+  .interactive-control:active:not(:disabled) {
+    transform: none !important;
+  }
+}
